@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>High Vogue</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#fff;color:#111;}
+
+/* NAVBAR */
+header{
+  width:100%;
+  position:fixed;
+  top:0;left:0;
+  padding:16px 6%;
+  display:flex;justify-content:space-between;align-items:center;
+  background:#fff;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+  z-index:1000;
+}
+
+.logo{font-size:20px;font-weight:700;letter-spacing:2px;color:#c40000;display:flex;align-items:center;gap:10px;}
+
+.logo img{height:32px;width:auto;}
+
+nav a{
+  color:#111;text-decoration:none;margin-left:18px;font-size:14px;position:relative;
+}
+
+nav a::after{
+  content:'';position:absolute;left:0;bottom:-6px;
+  width:0;height:2px;background:#c40000;transition:0.3s;
+}
+
+nav a:hover::after{width:100%;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  background:url('images/IMG-20260216-WA0030.jpg') center/cover no-repeat;
+  position:relative;padding:0 18px;margin-top:70px;
+}
+
+.hero::before{
+  content:'';position:absolute;inset:0;background:rgba(0,0,0,0.45);
+}
+
+.hero-content{
+  position:relative;
+  max-width:520px;
+  background:rgba(255,255,255,0.92);
+  padding:30px;
+  border-radius:16px;
+  animation:fadeIn 1.2s ease;
+}
+
+.hero h1{
+  font-size:clamp(32px,8vw,52px);
+  font-weight:700;
+  letter-spacing:3px;
+  margin-bottom:12px;
+  color:#c40000;
+}
+
+.hero p{font-size:14px;opacity:0.8;margin-bottom:18px;line-height:1.6;}
+
+.btn{
+  display:inline-block;padding:12px 24px;border-radius:30px;
+  background:#c40000;color:#fff;font-size:14px;text-decoration:none;transition:0.3s;
+}
+
+.btn:hover{background:#900000;}
+
+section{padding:70px 6%;}
+
+.section-title{
+  font-size:24px;margin-bottom:30px;text-align:center;letter-spacing:1px;
+}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr;gap:18px;}
+
+.card{position:relative;overflow:hidden;border-radius:16px;cursor:pointer;}
+
+.card img{
+  width:100%;
+  height:260px;
+  object-fit:cover;
+  transition:0.3s;
+}
+
+.card:hover img{transform:scale(1.05);}
+
+.card-text{
+  position:absolute;bottom:0;left:0;width:100%;padding:14px;
+  background:linear-gradient(transparent,rgba(0,0,0,0.85));color:#fff;
+}
+
+/* FEATURES */
+.features{display:grid;gap:16px;}
+
+.feature-box{
+  padding:22px;border-radius:14px;background:#fafafa;
+  border:1px solid rgba(0,0,0,0.05);
+}
+
+/* ABOUT */
+.about{text-align:center;line-height:1.7;opacity:0.85;}
+
+/* CTA */
+.cta{
+  text-align:center;background:#c40000;color:#fff;
+  border-radius:18px;padding:40px 18px;
+}
+
+.cta h2{font-size:24px;margin-bottom:10px;}
+
+footer{text-align:center;padding:25px 15px;font-size:13px;opacity:0.6;}
+
+/* FLOATING SOCIAL ICONS */
+.social-float{
+  position:fixed;
+  right:18px;
+  bottom:20px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  z-index:2000;
+}
+
+.social-float a img{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  box-shadow:0 6px 15px rgba(0,0,0,0.25);
+  transition:0.3s;
+}
+
+.social-float a img:hover{transform:scale(1.1);}
+
+/* MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  z-index:3000;
+  left:0;top:0;
+  width:100%;height:100%;
+  background:rgba(0,0,0,0.9);
+}
+
+.modal-content{
+  display:block;
+  margin:80px auto;
+  width:90%;
+  max-width:500px;
+  border-radius:12px;
+}
+
+.close{
+  position:absolute;
+  top:20px;
+  right:35px;
+  color:#fff;
+  font-size:40px;
+  cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(min-width:600px){
+  .grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(min-width:900px){
+  .grid{grid-template-columns:repeat(3,1fr);}
+  .hero-content{max-width:650px;padding:40px;}
+  .hero h1{font-size:64px;}
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="images/IMG-20260216-WA0030.jpg" alt="High Vogue Logo">
+    HIGH VOGUE
+  </div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="collection.html">Collection</a>
+    <a href="#features">Why Us</a>
+    <a href="about high vogue.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>HIGH VOGUE</h1>
+    <p>Representing lifestyle.</p>
+    <a href="collection.html" class="btn">Explore Collection</a>
+  </div>
+</section>
+
+<section id="collection">
+  <h2 class="section-title">Latest Collection</h2>
+  <div class="grid">
+    <div class="card">
+      <img src="images/Screenshot_20260128-144852_1.png" onclick="openModal(this.src)">
+      <div class="card-text"><h3>Classic Black</h3></div>
+    </div>
+
+    <div class="card">
+      <img src="images/Screenshot_20260121-163745_1.png" onclick="openModal(this.src)">
+      <div class="card-text"><h3>Royal Street</h3></div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1974" onclick="openModal(this.src)">
+      <div class="card-text"><h3>Urban Elite</h3></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <h2 class="section-title">Why Choose High Vogue</h2>
+  <div class="features">
+    <div class="feature-box">
+      <h3>Premium Quality</h3>
+      <p>Crafted with the finest fabrics and attention to detail.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Luxury Design</h3>
+      <p>Modern elegance blended with timeless fashion culture.</p>
+    </div>
+    <div class="feature-box">
+      <h3>Exclusive Style</h3>
+      <p>Stand out with bold and confident fashion statements.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 class="section-title">About High Vogue</h2>
+  <p class="about">
+    High Vogue is a luxury lifestyle fashion brand crafted for individuals who value elegance, confidence, and timeless expression.
+  </p>
+</section>
+
+<section class="cta" id="contact">
+  <h2>Ready to Elevate Your Style?</h2>
+  <p>Order now and step into the world of luxury fashion.</p>
+  <br>
+  <a href="https://wa.me/2348111228751?text=Hello%20High%20Vogue,%20I%20want%20to%20order." target="_blank" class="btn">
+    Chat on WhatsApp
+  </a>
+</section>
+
+<footer>© 2026 High Vogue. All rights reserved.</footer>
+
+<!-- FLOATING SOCIAL ICONS -->
+<div class="social-float">
+  <a href="https://wa.me/2348111228751" target="_blank">
+    <img src="images/ef55acaed134cf97d2a5f9f1e4815295.jpg" alt="WhatsApp">
+  </a>
+
+  <a href="https://www.instagram.com/highest_vogue27/" target="_blank">
+    <img src="images/3c0b5296e29c391d50a7580b3e949a34.jpg" alt="Instagram">
+  </a>
+</div>
+
+<!-- MODAL -->
+<div id="imageModal" class="modal">
+  <span class="close" onclick="closeModal()">&times;</span>
+  <img class="modal-content" id="modalImg">
+</div>
+
+<script>
+function openModal(src){
+  document.getElementById("imageModal").style.display="block";
+  document.getElementById("modalImg").src=src;
+}
+
+function closeModal(){
+  document.getElementById("imageModal").style.display="none";
+}
+</script>
+
+</body>
+</html>
